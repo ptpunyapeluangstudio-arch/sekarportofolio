@@ -273,7 +273,7 @@ const html = `<!DOCTYPE html>
           <span class="about__blob" aria-hidden="true"></span>
           <svg class="orbit orbit--about" viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="150" rx="190" ry="90" /></svg>
           <span class="sparkle" style="bottom:14%;left:-2%"></span>
-          <div class="about__photo">
+          <div class="about__photo${about.photo_cutout ? " about__photo--cutout" : ""}">
             <img src="${img(about.photo)}" alt="${esc(hero.name)}" loading="lazy" />
           </div>
         </div>

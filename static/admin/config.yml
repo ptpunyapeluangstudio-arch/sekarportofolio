@@ -135,6 +135,7 @@ collections:
           - { name: desc_en, label: Perkenalan — English, widget: text, required: false }
           - { name: desc_jp, label: Perkenalan — Jepang (日本語), widget: text, required: false }
           - { name: photo, label: Foto, widget: image }
+          - { name: photo_cutout, label: Foto sudah tanpa background (PNG/WebP transparan), widget: boolean, default: false, hint: "Aktifkan agar foto tampil utuh (tidak terpotong) di atas latar ungu. Matikan untuk foto biasa." }
           - { name: education, label: Pendidikan, widget: string }
           - { name: experience, label: Pengalaman (ringkas), widget: string }
           - { name: tools, label: Tools (ringkas), widget: string }

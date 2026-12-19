@@ -281,6 +281,7 @@ em.accent { font-style: italic; }
   box-shadow: var(--shadow);
 }
 .about__photo img { width: 100%; height: 100%; object-fit: cover; }
+.about__photo--cutout img { object-fit: contain; object-position: center bottom; padding-top: 8%; }
 .orbit--about { width: 130%; left: -15%; top: 25%; transform: rotate(-30deg); z-index: 1; }
 .about__text p { color: var(--ink-2); margin-bottom: 26px; max-width: 440px; }
 .about__facts { display: grid; gap: 28px; border-left: 1px solid var(--line); padding-left: 34px; }

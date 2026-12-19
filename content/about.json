@@ -4,6 +4,7 @@
   "desc_en": "I'm a graphic designer with a background in Visual Communication Design who enjoys turning ideas into visuals. I'm drawn to creativity, technology, and the details that make a design feel more meaningful.",
   "desc_jp": "ビジュアルコミュニケーションデザインを学んだグラフィックデザイナーで、アイデアをビジュアルに変えるプロセスを楽しんでいます。創造性、テクノロジー、そしてデザインをより意味のあるものにするディテールに惹かれています。",
   "photo": "/assets/img/foto-about.webp",
+  "photo_cutout": true,
   "education": "SMK Negeri 1 Klaten (DKV)",
   "experience": "Graphic Designer & Creative",
   "tools": "Adobe Illustrator, Photoshop, CorelDRAW, Canva, CapCut"
