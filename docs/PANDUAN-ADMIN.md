@@ -13,7 +13,8 @@ Dengan dashboard ini Anda bisa mengubah isi website tanpa coding.
 3. Klik **Publish → Publish now** di kanan atas.
 4. Tunggu **1–2 menit**, lalu refresh website. Perubahan sudah tampil.
 
-> Kolom berlabel **— English** adalah versi Bahasa Inggris, yang tampil saat pengunjung memilih EN. Boleh dikosongkan; jika kosong, teks Indonesia yang dipakai.
+> Kolom berlabel **— English** tampil saat pengunjung memilih **EN**, dan **— Jepang (日本語)** saat memilih **JP**. Boleh dikosongkan; jika kosong, teks Indonesia yang dipakai.
+> Tombol EN/JP bisa disembunyikan di **8. Pengaturan & SEO**.
 
 ## Menambah karya portfolio
 1. Buka **2. Portfolio / Karya**.

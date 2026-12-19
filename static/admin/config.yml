@@ -40,10 +40,13 @@ collections:
           - { name: tagline, label: Tagline, widget: string, hint: "Tips format: *kata* = warna ungu, _kata_ = ungu miring, tanda | = pindah baris. Contoh: *Turning* Ideas into | _Visual_ Impact." }
           - { name: desc, label: Deskripsi singkat, widget: text }
           - { name: desc_en, label: Deskripsi singkat — English, widget: text, required: false }
+          - { name: desc_jp, label: Deskripsi singkat — Jepang (日本語), widget: text, required: false }
           - { name: button_1, label: Teks tombol utama, widget: string }
           - { name: button_1_en, label: Teks tombol utama — English, widget: string, required: false }
+          - { name: button_1_jp, label: Teks tombol utama — Jepang (日本語), widget: string, required: false }
           - { name: button_2, label: Teks tombol kedua, widget: string }
           - { name: button_2_en, label: Teks tombol kedua — English, widget: string, required: false }
+          - { name: button_2_jp, label: Teks tombol kedua — Jepang (日本語), widget: string, required: false }
           - { name: photo, label: Foto utama, widget: image, hint: "Foto potret, rasio ±4:5, ukuran file sebaiknya di bawah 300 KB" }
 
       # ---------------- PORTFOLIO ----------------
@@ -53,6 +56,7 @@ collections:
         fields:
           - { name: note, label: Keterangan di samping judul, widget: text }
           - { name: note_en, label: Keterangan — English, widget: text, required: false }
+          - { name: note_jp, label: Keterangan — Jepang (日本語), widget: text, required: false }
           - name: items
             label: Daftar karya
             label_singular: karya
@@ -84,6 +88,7 @@ collections:
               - { name: role, label: Peran saya, widget: string }
               - { name: goal, label: Tujuan / deskripsi singkat, widget: text }
               - { name: goal_en, label: Tujuan — English, widget: text, required: false }
+              - { name: goal_jp, label: Tujuan — Jepang (日本語), widget: text, required: false }
               - { name: cover, label: Gambar sampul, widget: image }
               - { name: gallery, label: Gambar tambahan (galeri), widget: image, multiple: true, required: false, hint: "Muncul saat kartu karya diklik" }
 
@@ -94,8 +99,10 @@ collections:
         fields:
           - { name: intro, label: Kalimat pembuka, widget: text }
           - { name: intro_en, label: Kalimat pembuka — English, widget: text, required: false }
+          - { name: intro_jp, label: Kalimat pembuka — Jepang (日本語), widget: text, required: false }
           - { name: button, label: Teks link, widget: string }
           - { name: button_en, label: Teks link — English, widget: string, required: false }
+          - { name: button_jp, label: Teks link — Jepang (日本語), widget: string, required: false }
           - name: items
             label: Daftar layanan
             label_singular: layanan
@@ -115,6 +122,7 @@ collections:
                   - { label: "Monitor", value: monitor }
               - { name: desc, label: Deskripsi, widget: text }
               - { name: desc_en, label: Deskripsi — English, widget: text, required: false }
+              - { name: desc_jp, label: Deskripsi — Jepang (日本語), widget: text, required: false }
 
       # ---------------- ABOUT ----------------
       - name: about
@@ -124,6 +132,7 @@ collections:
           - { name: title, label: Judul, widget: string, hint: "Tanda | = pindah baris" }
           - { name: desc, label: Perkenalan, widget: text }
           - { name: desc_en, label: Perkenalan — English, widget: text, required: false }
+          - { name: desc_jp, label: Perkenalan — Jepang (日本語), widget: text, required: false }
           - { name: photo, label: Foto, widget: image }
           - { name: education, label: Pendidikan, widget: string }
           - { name: experience, label: Pengalaman (ringkas), widget: string }
@@ -136,6 +145,7 @@ collections:
         fields:
           - { name: intro, label: Kalimat pembuka, widget: text }
           - { name: intro_en, label: Kalimat pembuka — English, widget: text, required: false }
+          - { name: intro_jp, label: Kalimat pembuka — Jepang (日本語), widget: text, required: false }
           - name: items
             label: Daftar pengalaman
             label_singular: pengalaman
@@ -154,6 +164,7 @@ collections:
         fields:
           - { name: intro, label: Kalimat pembuka, widget: text }
           - { name: intro_en, label: Kalimat pembuka — English, widget: text, required: false }
+          - { name: intro_jp, label: Kalimat pembuka — Jepang (日本語), widget: text, required: false }
           - { name: skills, label: Daftar skill, widget: list, field: { name: skill, label: Skill, widget: string } }
           - name: tools
             label: Daftar aplikasi
@@ -175,8 +186,10 @@ collections:
           - { name: title, label: Judul, widget: string, hint: "Tanda | = pindah baris" }
           - { name: desc, label: Kalimat ajakan, widget: text }
           - { name: desc_en, label: Kalimat ajakan — English, widget: text, required: false }
+          - { name: desc_jp, label: Kalimat ajakan — Jepang (日本語), widget: text, required: false }
           - { name: button, label: Teks tombol, widget: string }
           - { name: button_en, label: Teks tombol — English, widget: string, required: false }
+          - { name: button_jp, label: Teks tombol — Jepang (日本語), widget: string, required: false }
           - { name: email, label: Email, widget: string, required: false }
           - { name: whatsapp, label: Nomor WhatsApp, widget: string, required: false, hint: "Format 62xxxxxxxxxx (tanpa + dan tanpa 0 di depan). Kosongkan jika tidak ingin ditampilkan." }
           - { name: instagram, label: Username Instagram, widget: string, required: false, hint: "Tanpa @" }
@@ -186,7 +199,8 @@ collections:
         label: "8. Pengaturan & SEO"
         file: content/pengaturan.json
         fields:
-          - { name: show_english, label: Tampilkan pilihan bahasa English, widget: boolean, default: true }
+          - { name: show_english, label: Tampilkan pilihan bahasa English (EN), widget: boolean, default: true }
+          - { name: show_japanese, label: Tampilkan pilihan bahasa Jepang (JP), widget: boolean, default: true }
           - name: seo
             label: SEO (tampilan di Google & saat link dibagikan)
             widget: object

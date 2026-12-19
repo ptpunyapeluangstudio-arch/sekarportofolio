@@ -1,32 +1,38 @@
 {
   "intro": "Solusi kreatif untuk kebutuhan visual brand Anda.",
   "intro_en": "Creative solutions for your brand's visual needs.",
+  "intro_jp": "ブランドのビジュアルに関するニーズに、クリエイティブなソリューションを。",
   "button": "Let's Work Together",
   "button_en": "Let's Work Together",
+  "button_jp": "一緒にお仕事しましょう",
   "items": [
     {
       "icon": "pen",
       "title": "Logo & Branding",
       "desc": "Membangun identitas visual yang kuat dan konsisten.",
-      "desc_en": "Building a strong and consistent visual identity."
+      "desc_en": "Building a strong and consistent visual identity.",
+      "desc_jp": "一貫性のある強いビジュアルアイデンティティを構築します。"
     },
     {
       "icon": "chat",
       "title": "Social Media Design",
       "desc": "Membuat visual konten yang menarik dan sesuai karakter brand.",
-      "desc_en": "Creating engaging content visuals that match the brand's character."
+      "desc_en": "Creating engaging content visuals that match the brand's character.",
+      "desc_jp": "ブランドの個性に合った魅力的なコンテンツビジュアルを制作します。"
     },
     {
       "icon": "megaphone",
       "title": "Promotional Design",
       "desc": "Menyampaikan pesan promosi secara jelas dan komunikatif.",
-      "desc_en": "Delivering promotional messages clearly and effectively."
+      "desc_en": "Delivering promotional messages clearly and effectively.",
+      "desc_jp": "プロモーションのメッセージを明確かつ効果的に伝えます。"
     },
     {
       "icon": "grid",
       "title": "Other Graphic Design",
       "desc": "Kebutuhan desain lain sesuai konteks proyek.",
-      "desc_en": "Other design needs tailored to each project's context."
+      "desc_en": "Other design needs tailored to each project's context.",
+      "desc_jp": "プロジェクトの文脈に合わせたその他のデザインに対応します。"
     }
   ]
 }

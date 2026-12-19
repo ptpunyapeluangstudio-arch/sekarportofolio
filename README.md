@@ -1,6 +1,6 @@
 # Website Portofolio — Sekar Handayani
 
-Website portofolio satu halaman (HTML/CSS/JS statis) dengan **dashboard admin** di `/admin` untuk mengubah isi tanpa coding.
+Website portofolio satu halaman (HTML/CSS/JS statis, 3 bahasa: Indonesia · English · 日本語) dengan **dashboard admin** di `/admin` untuk mengubah isi tanpa coding.
 
 **Alur:** edit di `/admin` → tersimpan ke GitHub → Netlify otomatis build & online (±1–2 menit).
 

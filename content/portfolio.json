@@ -1,6 +1,7 @@
 {
   "note": "Pilihan karya yang merepresentasikan proses, eksplorasi, dan pendekatan desain saya.",
   "note_en": "A selection of works that represent my process, explorations, and design approach.",
+  "note_jp": "私の制作プロセス、探求、デザインへのアプローチを表す作品をセレクトしました。",
   "items": [
     {
       "title": "Lunora — Brand Identity",
@@ -10,6 +11,7 @@
       "role": "Logo & Visual Identity Designer",
       "goal": "Membangun identitas visual yang elegan dan mudah dikenali untuk brand Lunora.",
       "goal_en": "Building an elegant, recognizable visual identity for the Lunora brand.",
+      "goal_jp": "Lunoraブランドのために、エレガントで覚えやすいビジュアルアイデンティティを構築しました。",
       "cover": "/assets/img/karya/branding-1.jpg",
       "gallery": [
         "/assets/img/karya/branding-1-b.jpg"
@@ -23,6 +25,7 @@
       "role": "Social Media Designer",
       "goal": "Membuat seri konten yang konsisten dengan karakter brand dan menarik interaksi.",
       "goal_en": "Creating a content series consistent with the brand's character that drives engagement.",
+      "goal_jp": "ブランドの個性に沿った、エンゲージメントを高める一連のコンテンツを制作しました。",
       "cover": "/assets/img/karya/sosmed-1.jpg",
       "gallery": [
         "/assets/img/karya/sosmed-1-b.jpg"
@@ -36,6 +39,7 @@
       "role": "Graphic Designer",
       "goal": "Menyampaikan pesan kampanye secara jelas dan berani.",
       "goal_en": "Delivering the campaign message clearly and boldly.",
+      "goal_jp": "キャンペーンのメッセージを明確かつ大胆に伝えるデザインです。",
       "cover": "/assets/img/karya/promosi-1.jpg",
       "gallery": [
         "/assets/img/karya/promosi-1-b.jpg"
@@ -49,6 +53,7 @@
       "role": "Graphic Designer",
       "goal": "Kebutuhan desain pendukung sesuai konteks proyek.",
       "goal_en": "Supporting design needs tailored to the project's context.",
+      "goal_jp": "プロジェクトの文脈に合わせたサポートデザインです。",
       "cover": "/assets/img/karya/lainnya-1.jpg",
       "gallery": [
         "/assets/img/karya/lainnya-1-b.jpg"
@@ -62,6 +67,7 @@
       "role": "Logo Designer",
       "goal": "Merancang logo sederhana yang mudah diingat untuk usaha lokal.",
       "goal_en": "Designing a simple, memorable logo for a local business.",
+      "goal_jp": "地元のお店のために、シンプルで覚えやすいロゴをデザインしました。",
       "cover": "/assets/img/karya/branding-2.jpg",
       "gallery": [
         "/assets/img/karya/branding-2-b.jpg"
@@ -75,6 +81,7 @@
       "role": "Content Designer",
       "goal": "Visual promo produk yang informatif untuk media sosial.",
       "goal_en": "Informative product promo visuals for social media.",
+      "goal_jp": "SNS向けの、分かりやすい商品プロモーションビジュアルです。",
       "cover": "/assets/img/karya/sosmed-2.jpg",
       "gallery": [
         "/assets/img/karya/sosmed-2-b.jpg"

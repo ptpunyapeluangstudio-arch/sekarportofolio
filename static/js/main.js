@@ -92,7 +92,7 @@
     $("#modalTitle").textContent = d.title || "";
     $("#modalYear").textContent = d.year || "-";
     $("#modalRole").textContent = d.role || "-";
-    $("#modalGoal").textContent = (currentLang === "en" && d.goalEn) || d.goal || "";
+    $("#modalGoal").textContent = (currentLang !== "id" && d["goal" + currentLang[0].toUpperCase() + currentLang.slice(1)]) || d.goal || "";
     $("#modalTag").textContent = $(".tag", work)?.textContent || "";
     const gallery = $("#modalGallery");
     gallery.innerHTML = "";

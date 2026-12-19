@@ -34,14 +34,25 @@ const fmt = (s = "") =>
 const img = (p = "") => esc(String(p).replace(/^\//, ""));
 
 // Terjemahan English dikumpulkan di sini → dist/js/translations.js
-const en = {
-  "nav.home": "Home", "nav.portfolio": "Portfolio", "nav.about": "About", "nav.contact": "Contact",
-  "filter.all": "All", "about.edu": "Education", "about.exp": "Experience",
-  "modal.year": "Year", "modal.role": "Role", "footer.rights": "All rights reserved.",
+const LANGS = ["en", "jp"];
+const dict = {
+  en: {
+    "nav.home": "Home", "nav.portfolio": "Portfolio", "nav.about": "About", "nav.contact": "Contact",
+    "filter.all": "All", "about.edu": "Education", "about.exp": "Experience",
+    "modal.year": "Year", "modal.role": "Role", "footer.rights": "All rights reserved.",
+  },
+  jp: {
+    "nav.home": "ホーム", "nav.portfolio": "作品", "nav.about": "プロフィール", "nav.contact": "お問い合わせ",
+    "filter.all": "すべて", "about.edu": "学歴", "about.exp": "経験",
+    "modal.year": "年", "modal.role": "役割", "footer.rights": "All rights reserved.",
+  },
 };
-// t(): teks Indonesia + daftarkan versi English (jika diisi)
-const t = (key, id, enText) => {
-  if (enText && String(enText).trim()) en[key] = esc(enText);
+// t(): teks Indonesia ada di HTML; versi English (field_en) & Jepang (field_jp) didaftarkan jika diisi
+const t = (key, obj, field) => {
+  for (const l of LANGS) {
+    const v = obj && obj[`${field}_${l}`];
+    if (v && String(v).trim()) dict[l][key] = esc(v);
+  }
   return `data-i18n="${key}"`;
 };
 
@@ -83,7 +94,7 @@ const worksHTML = (portfolio.items || [])
             data-title="${esc(w.title)}"
             data-year="${esc(w.year)}"
             data-role="${esc(w.role)}"
-            data-goal="${esc(w.goal)}"${w.goal_en ? `\n            data-goal-en="${esc(w.goal_en)}"` : ""}
+            data-goal="${esc(w.goal)}"${w.goal_en ? `\n            data-goal-en="${esc(w.goal_en)}"` : ""}${w.goal_jp ? `\n            data-goal-jp="${esc(w.goal_jp)}"` : ""}
             data-gallery="${esc(gallery)}">
             <img src="${img(w.cover)}" alt="${esc(w.title)}" loading="${i < 2 ? "eager" : "lazy"}" />
             <div class="work__info">
@@ -100,7 +111,7 @@ const servicesHTML = (services.items || [])
           <div class="card service reveal">
             ${ICONS[s.icon] || ICONS.grid}
             <h3>${esc(s.title)}</h3>
-            <p ${t(`services.${i}.desc`, s.desc, s.desc_en)}>${esc(s.desc)}</p>
+            <p ${t(`services.${i}.desc`, s, "desc")}>${esc(s.desc)}</p>
           </div>`
   )
   .join("");
@@ -147,7 +158,7 @@ const html = `<!DOCTYPE html>
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -173,9 +184,10 @@ const html = `<!DOCTYPE html>
       </nav>
 
       <div class="header__tools">
-        <div class="lang" role="group" aria-label="Pilih bahasa"${settings.show_english === false ? " hidden" : ""}>
+        <div class="lang" role="group" aria-label="Pilih bahasa"${settings.show_english === false && settings.show_japanese === false ? " hidden" : ""}>
           <button class="lang__btn is-active" data-lang="id">ID</button>
-          <button class="lang__btn" data-lang="en">EN</button>
+          <button class="lang__btn" data-lang="en"${settings.show_english === false ? " hidden" : ""}>EN</button>
+          <button class="lang__btn" data-lang="jp"${settings.show_japanese === false ? " hidden" : ""}>JP</button>
         </div>
         <button class="icon-btn" id="themeToggle" aria-label="Ganti mode terang/gelap">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -197,10 +209,10 @@ const html = `<!DOCTYPE html>
           <p class="eyebrow eyebrow--line">${esc(hero.role)}</p>
           <h1 class="hero__name">${nameHTML}</h1>
           <p class="hero__tagline">${fmt(hero.tagline)}</p>
-          <p class="hero__desc" ${t("hero.desc", hero.desc, hero.desc_en)}>${esc(hero.desc)}</p>
+          <p class="hero__desc" ${t("hero.desc", hero, "desc")}>${esc(hero.desc)}</p>
           <div class="hero__cta">
-            <a href="#portfolio" class="btn btn--dark"><span ${t("hero.cta1", hero.button_1, hero.button_1_en)}>${esc(hero.button_1)}</span> <i class="arrow">→</i></a>
-            <a href="#contact" class="btn btn--link"><span ${t("hero.cta2", hero.button_2, hero.button_2_en)}>${esc(hero.button_2)}</span> <i class="arrow">→</i></a>
+            <a href="#portfolio" class="btn btn--dark"><span ${t("hero.cta1", hero, "button_1")}>${esc(hero.button_1)}</span> <i class="arrow">→</i></a>
+            <a href="#contact" class="btn btn--link"><span ${t("hero.cta2", hero, "button_2")}>${esc(hero.button_2)}</span> <i class="arrow">→</i></a>
           </div>
         </div>
 
@@ -224,7 +236,7 @@ const html = `<!DOCTYPE html>
             <p class="eyebrow">02 / Portfolio</p>
             <h2 class="section__title">Selected<br />Works</h2>
           </div>
-          <p class="section__note" ${t("works.note", portfolio.note, portfolio.note_en)}>${esc(portfolio.note)}</p>
+          <p class="section__note" ${t("works.note", portfolio, "note")}>${esc(portfolio.note)}</p>
         </div>
 
         <div class="filters reveal" aria-label="Filter kategori">
@@ -246,8 +258,8 @@ const html = `<!DOCTYPE html>
         <div class="services__intro reveal">
           <p class="eyebrow">03 / Services</p>
           <h2 class="section__title">What I Do</h2>
-          <p class="muted" ${t("services.intro", services.intro, services.intro_en)}>${esc(services.intro)}</p>
-          <a href="#contact" class="link-underline"><span ${t("services.cta", services.button, services.button_en)}>${esc(services.button)}</span> <i class="arrow">→</i></a>
+          <p class="muted" ${t("services.intro", services, "intro")}>${esc(services.intro)}</p>
+          <a href="#contact" class="link-underline"><span ${t("services.cta", services, "button")}>${esc(services.button)}</span> <i class="arrow">→</i></a>
         </div>
         <div class="services__grid">${servicesHTML}
         </div>
@@ -269,7 +281,7 @@ const html = `<!DOCTYPE html>
         <div class="about__text reveal">
           <p class="eyebrow">04 / About Me</p>
           <h2 class="section__title">${fmt(about.title)}</h2>
-          <p ${t("about.desc", about.desc, about.desc_en)}>${esc(about.desc)}</p>
+          <p ${t("about.desc", about, "desc")}>${esc(about.desc)}</p>
           <a href="#journey" class="btn btn--dark btn--sm"><span>Learn More</span> <i class="arrow">→</i></a>
         </div>
 
@@ -296,7 +308,7 @@ const html = `<!DOCTYPE html>
         <div class="reveal">
           <p class="eyebrow">05 / Experience</p>
           <h2 class="section__title">My Journey</h2>
-          <p class="muted" ${t("journey.intro", journey.intro, journey.intro_en)}>${esc(journey.intro)}</p>
+          <p class="muted" ${t("journey.intro", journey, "intro")}>${esc(journey.intro)}</p>
         </div>
         <ol class="timeline reveal">${journeyHTML}
         </ol>
@@ -309,7 +321,7 @@ const html = `<!DOCTYPE html>
         <div class="reveal">
           <p class="eyebrow">06 / Skills</p>
           <h2 class="section__title">Tools &amp; Skills</h2>
-          <p class="muted" ${t("skills.intro", skills.intro, skills.intro_en)}>${esc(skills.intro)}</p>
+          <p class="muted" ${t("skills.intro", skills, "intro")}>${esc(skills.intro)}</p>
           <ul class="chips">
             ${skillsHTML}
           </ul>
@@ -328,14 +340,14 @@ const html = `<!DOCTYPE html>
           <div class="contact__text">
             <p class="eyebrow eyebrow--light">07 / Contact</p>
             <h2>${fmt(contact.title)}</h2>
-            <p ${t("contact.desc", contact.desc, contact.desc_en)}>${esc(contact.desc)}</p>
+            <p ${t("contact.desc", contact, "desc")}>${esc(contact.desc)}</p>
             <ul class="contact__list">
               ${email ? `<li><a href="mailto:${email}">✉ ${email}</a></li>` : ""}
               ${wa ? `<li><a href="https://wa.me/${wa}" target="_blank" rel="noopener">☏ ${waDisplay(wa)}</a></li>` : ""}
               ${ig ? `<li><a href="https://instagram.com/${ig}" target="_blank" rel="noopener">◎ @${ig}</a></li>` : ""}
             </ul>
           </div>
-          <a href="${email ? `mailto:${email}` : wa ? `https://wa.me/${wa}` : "#"}" class="btn btn--light"><span ${t("contact.cta", contact.button, contact.button_en)}>${esc(contact.button)}</span> <i class="arrow">→</i></a>
+          <a href="${email ? `mailto:${email}` : wa ? `https://wa.me/${wa}` : "#"}" class="btn btn--light"><span ${t("contact.cta", contact, "button")}>${esc(contact.button)}</span> <i class="arrow">→</i></a>
         </div>
       </div>
     </section>
@@ -399,6 +411,6 @@ copyDir(path.join(ROOT, "static"), OUT);
 fs.writeFileSync(path.join(OUT, "index.html"), html);
 fs.writeFileSync(
   path.join(OUT, "js/translations.js"),
-  "/* Dibuat otomatis oleh build.js dari folder content/ */\nwindow.TRANSLATIONS = " + JSON.stringify({ en }, null, 2) + ";\n"
+  "/* Dibuat otomatis oleh build.js dari folder content/ */\nwindow.TRANSLATIONS = " + JSON.stringify(dict, null, 2) + ";\n"
 );
-console.log(`✓ Website selesai dibuat di dist/ (${(portfolio.items || []).length} karya, ${Object.keys(en).length} teks English)`);
+console.log(`✓ Website selesai dibuat di dist/ (${(portfolio.items || []).length} karya, ${Object.keys(dict.en).length} teks English, ${Object.keys(dict.jp).length} teks Jepang)`);

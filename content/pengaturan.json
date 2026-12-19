@@ -4,5 +4,6 @@
     "description": "Portofolio Sekar Handayani, graphic designer untuk logo & branding, social media design, dan promotional design.",
     "share_image": "/assets/img/foto-hero.jpg"
   },
-  "show_english": true
+  "show_english": true,
+  "show_japanese": true
 }

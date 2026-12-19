@@ -4,9 +4,12 @@
   "tagline": "*Turning* Ideas into | _Visual_ Impact.",
   "desc": "Saya seorang graphic designer yang tertarik pada visual branding, desain digital, dan komunikasi kreatif. Saya senang mengolah ide menjadi desain yang menarik, relevan, dan punya tujuan.",
   "desc_en": "I'm a graphic designer interested in visual branding, digital design, and creative communication. I love turning ideas into designs that are engaging, relevant, and purposeful.",
+  "desc_jp": "ビジュアルブランディング、デジタルデザイン、クリエイティブなコミュニケーションに関心のあるグラフィックデザイナーです。アイデアを、魅力的で意味があり、目的のあるデザインに形にすることが好きです。",
   "button_1": "Explore My Work",
   "button_1_en": "Explore My Work",
+  "button_1_jp": "作品を見る",
   "button_2": "Let's Connect",
   "button_2_en": "Let's Connect",
+  "button_2_jp": "お問い合わせ",
   "photo": "/assets/img/foto-hero.jpg"
 }
