@@ -4,7 +4,7 @@ Cukup dilakukan **sekali**. Perkiraan waktu: 15 menit.
 
 ## 1. Hubungkan repo ke Netlify
 1. Login ke **app.netlify.com** (bisa pakai akun GitHub).
-2. **Add new site → Import an existing project → GitHub** → pilih repo `sekarhndyn/sekarhandayaniportofolio`.
+2. **Add new site → Import an existing project → GitHub** → pilih repo `ptpunyapeluangstudio-arch/sekarportofolio`.
 3. Pengaturan build otomatis terbaca dari `netlify.toml`:
    - Build command: `node build.js`
    - Publish directory: `dist`
