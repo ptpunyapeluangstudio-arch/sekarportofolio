@@ -220,7 +220,7 @@ const html = `<!DOCTYPE html>
           <svg class="orbit orbit--hero" viewBox="0 0 600 260" aria-hidden="true"><ellipse cx="300" cy="130" rx="292" ry="100" /></svg>
           <span class="sparkle sparkle--lg" style="top:6%;right:4%"></span>
           <span class="sparkle" style="top:22%;left:-4%"></span>
-          <div class="hero__photo">
+          <div class="hero__photo${hero.photo_cutout ? " hero__photo--cutout" : ""}">
             <img src="${img(hero.photo)}" alt="Foto ${esc(hero.name)}" />
           </div>
         </div>
@@ -342,9 +342,9 @@ const html = `<!DOCTYPE html>
             <h2>${fmt(contact.title)}</h2>
             <p ${t("contact.desc", contact, "desc")}>${esc(contact.desc)}</p>
             <ul class="contact__list">
-              ${email ? `<li><a href="mailto:${email}">✉ ${email}</a></li>` : ""}
-              ${wa ? `<li><a href="https://wa.me/${wa}" target="_blank" rel="noopener">☏ ${waDisplay(wa)}</a></li>` : ""}
-              ${ig ? `<li><a href="https://instagram.com/${ig}" target="_blank" rel="noopener">◎ @${ig}</a></li>` : ""}
+              ${email ? `<li><a href="mailto:${email}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>${email}</span></a></li>` : ""}
+              ${wa ? `<li><a href="https://wa.me/${wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2.2-1.6-2.6-2.6l.8-1-1-2z"/></svg><span>${waDisplay(wa)}</span></a></li>` : ""}
+              ${ig ? `<li><a href="https://instagram.com/${ig}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@${ig}</span></a></li>` : ""}
             </ul>
           </div>
           <a href="${email ? `mailto:${email}` : wa ? `https://wa.me/${wa}` : "#"}" class="btn btn--light"><span ${t("contact.cta", contact, "button")}>${esc(contact.button)}</span> <i class="arrow">→</i></a>

@@ -11,5 +11,6 @@
   "button_2": "Let's Connect",
   "button_2_en": "Let's Connect",
   "button_2_jp": "お問い合わせ",
-  "photo": "/assets/img/foto-hero.jpg"
+  "photo": "/assets/img/foto-hero.webp",
+  "photo_cutout": true
 }

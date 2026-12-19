@@ -189,6 +189,18 @@ em.accent { font-style: italic; }
   background: radial-gradient(circle at 40% 40%, var(--primary-2), transparent 65%);
   filter: blur(40px); opacity: .6;
 }
+.hero__photo--cutout { overflow: visible; background: none; box-shadow: none; border-radius: 0; }
+.hero__photo--cutout::before {
+  content: ""; position: absolute; inset: 16% 2% 0; z-index: -1;
+  border-radius: 48% 52% 38% 62% / 42% 40% 60% 58%;
+  background: linear-gradient(160deg, var(--lavender), var(--primary-2));
+  box-shadow: var(--shadow);
+}
+.hero__photo--cutout img {
+  object-fit: contain; object-position: bottom;
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
 .orbit--hero { width: 135%; left: -18%; top: 38%; transform: rotate(-14deg); z-index: 3; }
 
 .scroll-hint {
@@ -265,10 +277,11 @@ em.accent { font-style: italic; }
 .about__photo {
   position: relative; z-index: 2; aspect-ratio: 6 / 7; overflow: hidden;
   border-radius: 40% 40% var(--radius-lg) var(--radius-lg);
+  background: linear-gradient(160deg, var(--lavender), var(--primary-2));
   box-shadow: var(--shadow);
 }
 .about__photo img { width: 100%; height: 100%; object-fit: cover; }
-.orbit--about { width: 130%; left: -15%; top: 25%; transform: rotate(-30deg); z-index: 3; }
+.orbit--about { width: 130%; left: -15%; top: 25%; transform: rotate(-30deg); z-index: 1; }
 .about__text p { color: var(--ink-2); margin-bottom: 26px; max-width: 440px; }
 .about__facts { display: grid; gap: 28px; border-left: 1px solid var(--line); padding-left: 34px; }
 .about__facts li { display: flex; gap: 16px; align-items: flex-start; }
@@ -321,7 +334,8 @@ em.accent { font-style: italic; }
 .contact__text { position: relative; z-index: 2; }
 .contact__text > p { opacity: .9; margin-bottom: 22px; }
 .contact__list { display: flex; flex-wrap: wrap; gap: 10px; }
-.contact__list a { display: inline-block; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); font-size: .86rem; transition: background .25s; }
+.contact__list a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); font-size: .86rem; transition: background .25s; }
+.contact__list svg { width: 16px; height: 16px; flex: none; }
 .contact__list a:hover { background: rgba(255,255,255,.28); }
 .contact .btn { position: relative; z-index: 2; flex: none; }
 .orbit--contact { width: 55%; right: -8%; bottom: -30%; transform: rotate(-12deg); }

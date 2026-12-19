@@ -48,6 +48,7 @@ collections:
           - { name: button_2_en, label: Teks tombol kedua — English, widget: string, required: false }
           - { name: button_2_jp, label: Teks tombol kedua — Jepang (日本語), widget: string, required: false }
           - { name: photo, label: Foto utama, widget: image, hint: "Foto potret, rasio ±4:5, ukuran file sebaiknya di bawah 300 KB" }
+          - { name: photo_cutout, label: Foto sudah tanpa background (PNG/WebP transparan), widget: boolean, default: false, hint: "Aktifkan jika fotonya sudah dihapus background-nya, agar foto tampil di atas bentuk ungu. Matikan untuk foto biasa." }
 
       # ---------------- PORTFOLIO ----------------
       - name: portfolio
