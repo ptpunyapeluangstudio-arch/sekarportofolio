@@ -1,0 +1,21 @@
+{
+  "intro": "Perjalanan singkat pengalaman profesional dan kreatif saya.",
+  "intro_en": "A brief journey of my professional and creative experience.",
+  "items": [
+    {
+      "period": "2026",
+      "place": "PT Punya Peluang Studio",
+      "role": "Graphic Designer & Creative"
+    },
+    {
+      "period": "2024 – 2025",
+      "place": "Toko Mas Jawa",
+      "role": "Creative Marketing & Content Creator"
+    },
+    {
+      "period": "2024 – 2025",
+      "place": "Kegiatan Organisasi",
+      "role": "Pusdai & MPK"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+# =========================================================
+# Pengaturan Dashboard Admin (Decap CMS)
+# Dashboard dibuka di: https://<alamat-website>/admin/
+# =========================================================
+
+backend:
+  name: github
+  repo: sekarhndyn/sekarhandayaniportofolio
+  branch: main
+  commit_messages:
+    update: "Update {{collection}} “{{slug}}” lewat dashboard"
+    uploadMedia: "Upload gambar “{{path}}”"
+    deleteMedia: "Hapus gambar “{{path}}”"
+
+# Untuk mencoba dashboard di komputer sendiri (npm run cms). Diabaikan saat online.
+local_backend: true
+
+# Lokasi gambar yang di-upload lewat dashboard
+media_folder: static/assets/img/uploads
+public_folder: /assets/img/uploads
+
+# Langsung simpan & online (tanpa tahap review)
+publish_mode: simple
+
+collections:
+  - name: website
+    label: Isi Website
+    description: Pilih bagian website yang ingin diubah. Setelah klik Publish, website online akan ikut berubah dalam ±1–2 menit.
+    editor:
+      preview: false
+    files:
+
+      # ---------------- HERO ----------------
+      - name: hero
+        label: "1. Hero (bagian paling atas)"
+        file: content/hero.json
+        fields:
+          - { name: name, label: Nama, widget: string }
+          - { name: role, label: Profesi, widget: string, hint: "Teks kecil di atas nama, misalnya Graphic Designer" }
+          - { name: tagline, label: Tagline, widget: string, hint: "Tips format: *kata* = warna ungu, _kata_ = ungu miring, tanda | = pindah baris. Contoh: *Turning* Ideas into | _Visual_ Impact." }
+          - { name: desc, label: Deskripsi singkat, widget: text }
+          - { name: desc_en, label: Deskripsi singkat — English, widget: text, required: false }
+          - { name: button_1, label: Teks tombol utama, widget: string }
+          - { name: button_1_en, label: Teks tombol utama — English, widget: string, required: false }
+          - { name: button_2, label: Teks tombol kedua, widget: string }
+          - { name: button_2_en, label: Teks tombol kedua — English, widget: string, required: false }
+          - { name: photo, label: Foto utama, widget: image, hint: "Foto potret, rasio ±4:5, ukuran file sebaiknya di bawah 300 KB" }
+
+      # ---------------- PORTFOLIO ----------------
+      - name: portfolio
+        label: "2. Portfolio / Karya"
+        file: content/portfolio.json
+        fields:
+          - { name: note, label: Keterangan di samping judul, widget: text }
+          - { name: note_en, label: Keterangan — English, widget: text, required: false }
+          - name: items
+            label: Daftar karya
+            label_singular: karya
+            widget: list
+            summary: "{{fields.title}} · {{fields.year}}"
+            hint: "Urutan di sini = urutan di website. Geser untuk mengubah urutan."
+            fields:
+              - { name: title, label: Nama proyek / brand, widget: string }
+              - name: category
+                label: Kategori
+                widget: select
+                options:
+                  - { label: "Logo & Branding", value: branding }
+                  - { label: "Social Media Design", value: sosmed }
+                  - { label: "Promotional Design", value: promosi }
+                  - { label: "Other Graphic Design", value: lainnya }
+              - name: size
+                label: Ukuran kartu
+                widget: select
+                default: half
+                hint: "Hanya mengatur tampilan grid di komputer. Di HP semua kartu otomatis menyesuaikan."
+                options:
+                  - { label: "Besar (tinggi)", value: large }
+                  - { label: "Lebar", value: wide }
+                  - { label: "Setengah", value: half }
+                  - { label: "Sedang", value: medium }
+                  - { label: "Kecil", value: small }
+              - { name: year, label: Tahun, widget: string }
+              - { name: role, label: Peran saya, widget: string }
+              - { name: goal, label: Tujuan / deskripsi singkat, widget: text }
+              - { name: goal_en, label: Tujuan — English, widget: text, required: false }
+              - { name: cover, label: Gambar sampul, widget: image }
+              - { name: gallery, label: Gambar tambahan (galeri), widget: image, multiple: true, required: false, hint: "Muncul saat kartu karya diklik" }
+
+      # ---------------- LAYANAN ----------------
+      - name: layanan
+        label: "3. What I Do / Layanan"
+        file: content/layanan.json
+        fields:
+          - { name: intro, label: Kalimat pembuka, widget: text }
+          - { name: intro_en, label: Kalimat pembuka — English, widget: text, required: false }
+          - { name: button, label: Teks link, widget: string }
+          - { name: button_en, label: Teks link — English, widget: string, required: false }
+          - name: items
+            label: Daftar layanan
+            label_singular: layanan
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Nama layanan, widget: string }
+              - name: icon
+                label: Ikon
+                widget: select
+                options:
+                  - { label: "Pena (branding)", value: pen }
+                  - { label: "Chat (social media)", value: chat }
+                  - { label: "Megafon (promosi)", value: megaphone }
+                  - { label: "Kotak-kotak (lainnya)", value: grid }
+                  - { label: "Kamera", value: camera }
+                  - { label: "Monitor", value: monitor }
+              - { name: desc, label: Deskripsi, widget: text }
+              - { name: desc_en, label: Deskripsi — English, widget: text, required: false }
+
+      # ---------------- ABOUT ----------------
+      - name: about
+        label: "4. About Me"
+        file: content/about.json
+        fields:
+          - { name: title, label: Judul, widget: string, hint: "Tanda | = pindah baris" }
+          - { name: desc, label: Perkenalan, widget: text }
+          - { name: desc_en, label: Perkenalan — English, widget: text, required: false }
+          - { name: photo, label: Foto, widget: image }
+          - { name: education, label: Pendidikan, widget: string }
+          - { name: experience, label: Pengalaman (ringkas), widget: string }
+          - { name: tools, label: Tools (ringkas), widget: string }
+
+      # ---------------- PENGALAMAN ----------------
+      - name: pengalaman
+        label: "5. Pengalaman / My Journey"
+        file: content/pengalaman.json
+        fields:
+          - { name: intro, label: Kalimat pembuka, widget: text }
+          - { name: intro_en, label: Kalimat pembuka — English, widget: text, required: false }
+          - name: items
+            label: Daftar pengalaman
+            label_singular: pengalaman
+            widget: list
+            summary: "{{fields.period}} · {{fields.place}}"
+            hint: "Urutkan dari yang terbaru"
+            fields:
+              - { name: period, label: Periode, widget: string, hint: "Contoh: 2024 – 2025" }
+              - { name: place, label: Tempat / perusahaan, widget: string }
+              - { name: role, label: Jabatan / peran, widget: string }
+
+      # ---------------- SKILLS ----------------
+      - name: skills
+        label: "6. Tools & Skills"
+        file: content/skills.json
+        fields:
+          - { name: intro, label: Kalimat pembuka, widget: text }
+          - { name: intro_en, label: Kalimat pembuka — English, widget: text, required: false }
+          - { name: skills, label: Daftar skill, widget: list, field: { name: skill, label: Skill, widget: string } }
+          - name: tools
+            label: Daftar aplikasi
+            label_singular: aplikasi
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Nama aplikasi, widget: string }
+              - { name: letters, label: Huruf di ikon, widget: string, hint: "1–2 huruf, misalnya Ai, Ps" }
+              - { name: color_bg, label: Warna latar ikon, widget: color }
+              - { name: color_text, label: Warna huruf ikon, widget: color }
+              - { name: logo, label: Logo (opsional), widget: image, required: false, hint: "Jika diisi, logo ini dipakai menggantikan huruf" }
+
+      # ---------------- KONTAK ----------------
+      - name: kontak
+        label: "7. Kontak"
+        file: content/kontak.json
+        fields:
+          - { name: title, label: Judul, widget: string, hint: "Tanda | = pindah baris" }
+          - { name: desc, label: Kalimat ajakan, widget: text }
+          - { name: desc_en, label: Kalimat ajakan — English, widget: text, required: false }
+          - { name: button, label: Teks tombol, widget: string }
+          - { name: button_en, label: Teks tombol — English, widget: string, required: false }
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: whatsapp, label: Nomor WhatsApp, widget: string, required: false, hint: "Format 62xxxxxxxxxx (tanpa + dan tanpa 0 di depan). Kosongkan jika tidak ingin ditampilkan." }
+          - { name: instagram, label: Username Instagram, widget: string, required: false, hint: "Tanpa @" }
+
+      # ---------------- PENGATURAN ----------------
+      - name: pengaturan
+        label: "8. Pengaturan & SEO"
+        file: content/pengaturan.json
+        fields:
+          - { name: show_english, label: Tampilkan pilihan bahasa English, widget: boolean, default: true }
+          - name: seo
+            label: SEO (tampilan di Google & saat link dibagikan)
+            widget: object
+            fields:
+              - { name: title, label: Judul tab browser / Google, widget: string }
+              - { name: description, label: Deskripsi di Google, widget: text, hint: "±150 karakter" }
+              - { name: share_image, label: Gambar saat link dibagikan, widget: image, required: false }

@@ -1,0 +1,42 @@
+{
+  "intro": "Aplikasi dan kemampuan yang saya gunakan untuk mewujudkan ide.",
+  "intro_en": "Tools and skills I use to bring ideas to life.",
+  "skills": [
+    "Graphic Design",
+    "Logo & Branding",
+    "Social Media Design",
+    "Promotional Design"
+  ],
+  "tools": [
+    {
+      "name": "Illustrator",
+      "letters": "Ai",
+      "color_bg": "#330000",
+      "color_text": "#ff9a00"
+    },
+    {
+      "name": "Photoshop",
+      "letters": "Ps",
+      "color_bg": "#001e36",
+      "color_text": "#31a8ff"
+    },
+    {
+      "name": "CorelDRAW",
+      "letters": "Cd",
+      "color_bg": "#0f3d24",
+      "color_text": "#4cd27a"
+    },
+    {
+      "name": "Canva",
+      "letters": "C",
+      "color_bg": "#7d2ae8",
+      "color_text": "#ffffff"
+    },
+    {
+      "name": "CapCut",
+      "letters": "Cc",
+      "color_bg": "#111111",
+      "color_text": "#ffffff"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Pengaturan Netlify: setiap ada perubahan di GitHub, Netlify menjalankan build lalu meng-online-kan folder dist/
+[build]
+  command = "node build.js"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
